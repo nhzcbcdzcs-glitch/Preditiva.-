@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preditiva Unipar</title>
+<link rel="manifest" href="manifesto.json">
+<meta name="theme-color" content="#0d6efd">
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f9;color:#222}
+header{background:#0d6efd;color:#fff;padding:18px;text-align:center}
+main{padding:20px;max-width:600px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+button{background:#0d6efd;color:#fff;border:0;border-radius:8px;padding:14px 20px;font-size:16px;width:100%}
+</style>
+</head>
+<body>
+<header><h1>Preditiva Unipar</h1><p>Cubatão</p></header>
+<main>
+<div class="card"><h2>Funcionou</h2><p>Se você está vendo esta tela, o site está no ar.</p></div>
+<div class="card"><button id="instalar" hidden>Instalar aplicativo</button><p id="aviso">Para instalar: menu do navegador, Adicionar à tela inicial.</p></div>
+</main>
+<script>
+let evento;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();evento=e;document.getElementById('instalar').hidden=false;document.getElementById('aviso').hidden=true;});
+document.getElementById('instalar').onclick=async()=>{evento.prompt();await evento.userChoice;};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
